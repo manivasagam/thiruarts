@@ -1,0 +1,140 @@
+---
+import WhatsAppButton from './WhatsAppButton.astro';
+
+interface Props {
+  title: string;
+  image: string;
+  price?: string;
+  slug: string;
+  category: string;
+}
+
+const { title, image, price, slug, category } = Astro.props;
+---
+
+<div class="product-card hover-lift fade-in-up">
+  <a href={`/products/${slug}`} class="product-image-container">
+    <img src={image} alt={title} loading="lazy" class="product-image" />
+    <div class="overlay">
+      <span class="view-details">View Details</span>
+    </div>
+  </a>
+  <div class="product-info">
+    <span class="product-category">{category}</span>
+    <h3 class="product-title"><a href={`/products/${slug}`}>{title}</a></h3>
+    {price && <p class="product-price">{price}</p>}
+    <WhatsAppButton 
+      text="Order on WhatsApp" 
+      message={`Hello ThiruArts! I'd like to order: *${title}*`} 
+      productUrl={`/products/${slug}`}
+      className="w-full mt-4" 
+    />
+  </div>
+</div>
+
+<style>
+  .product-card {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .product-image-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+    display: block;
+  }
+
+  .product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .product-card:hover .product-image {
+    transform: scale(1.05);
+  }
+
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity var(--transition-normal);
+  }
+
+  .product-card:hover .overlay {
+    opacity: 1;
+  }
+
+  .view-details {
+    color: white;
+    font-weight: 600;
+    padding: var(--space-2) var(--space-6);
+    border: 2px solid white;
+    border-radius: var(--radius-full);
+    transform: translateY(20px);
+    transition: transform var(--transition-normal);
+  }
+
+  .product-card:hover .view-details {
+    transform: translateY(0);
+  }
+
+  .product-info {
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .product-category {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-primary);
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+  }
+
+  .product-title {
+    font-size: 1.25rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .product-title a {
+    color: var(--color-bg-dark);
+  }
+
+  .product-title a:hover {
+    color: var(--color-primary);
+  }
+
+  .product-price {
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: auto;
+  }
+
+  .w-full {
+    width: 100%;
+    margin-top: auto;
+  }
+
+  .mt-4 {
+    margin-top: var(--space-4);
+  }
+</style>

@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+
+const collections = [
+  { title: 'Pencil Arts', slug: 'pencil-arts', itemCount: 24, image: '/images/Pencil-Art-a4.jpg' },
+  { title: 'Photo Frames', slug: 'photo-frames', itemCount: 18, image: '/images/Family-Photo-Frame.jpg' },
+  { title: 'Mug Prints', slug: 'mugs', itemCount: 12, image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=600&h=600&fit=crop' },
+  { title: 'Key Chain Prints', slug: 'key-chains', itemCount: 20, image: 'https://images.unsplash.com/photo-1600003014755-ba31aa59c4b6?w=600&h=600&fit=crop' },
+  { title: 'T-Shirt Prints', slug: 'tshirts', itemCount: 30, image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&h=600&fit=crop' },
+  { title: 'Cushion Prints', slug: 'cushions', itemCount: 15, image: 'https://images.unsplash.com/photo-1584100936595-c0654b355040?w=600&h=600&fit=crop' }
+];
+---
+
+<BaseLayout title="Collections | ThiruArts">
+  <div class="page-header">
+    <div class="container text-center">
+      <h1 class="page-title fade-in-up">Our Collections</h1>
+      <p class="page-desc fade-in-up" style="animation-delay: 0.1s">Explore customized gifts by categories. Perfect for any occasion.</p>
+    </div>
+  </div>
+
+  <section class="section pt-0">
+    <div class="container">
+      <div class="grid grid-cols-3 md:grid-cols-2 lg:gap-8 gap-4 mt-8">
+        {collections.map((collection, index) => (
+          <div style={`animation-delay: ${(index % 3) * 0.1 + 0.2}s`} class="fade-in-up">
+            <CategoryCard {...collection} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="collection-promo">
+    <div class="container">
+      <div class="promo-box glass-dark text-center fade-in-up">
+        <h2>Can't find what you're looking for?</h2>
+        <p>We take custom requests! If you have a unique idea for a gift, let us know and we'll craft it especially for you.</p>
+        <a href="https://wa.me/9443804376?text=Hello%20ThiruArts,%20I%20have%20a%20special%20custom%20gift%20request." class="btn btn-whatsapp mt-6">Request Custom Idea</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    background: linear-gradient(135deg, var(--color-surface) 0%, #f1f5f9 100%);
+    padding: var(--space-24) 0 var(--space-12);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .page-title {
+    font-size: 3rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .page-desc {
+    color: var(--color-text-muted);
+    font-size: 1.125rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .pt-0 {
+    padding-top: var(--space-12);
+  }
+
+  .mt-8 {
+    margin-top: var(--space-8);
+  }
+  
+  .mt-6 {
+    margin-top: var(--space-6);
+  }
+
+  .grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .collection-promo {
+    padding-bottom: var(--space-16);
+  }
+
+  .promo-box {
+    background: linear-gradient(135deg, var(--color-bg-dark) 0%, #1e293b 100%);
+    color: white;
+    padding: var(--space-12) var(--space-6);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .promo-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+  }
+
+  .promo-box h2 {
+    color: white;
+    font-size: 2rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .promo-box p {
+    color: var(--color-text-light-muted);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 768px) {
+    .grid-cols-3 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 480px) {
+    .grid-cols-3 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

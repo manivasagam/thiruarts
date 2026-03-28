@@ -1,0 +1,326 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import InstagramFeed from '../components/InstagramFeed.astro';
+
+const featuredCategories = [
+  { title: 'Pencil Arts', slug: 'pencil-arts', itemCount: 24, image: '/images/Pencil-Art-a4.jpg' },
+  { title: 'Photo Frames', slug: 'photo-frames', itemCount: 18, image: '/images/Family-Photo-Frame.jpg' },
+  { title: 'Mug Prints', slug: 'mugs', itemCount: 12, image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=600&h=600&fit=crop' },
+  { title: 'T-Shirt Prints', slug: 'tshirts', itemCount: 30, image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&h=600&fit=crop' }
+];
+
+const bestSellers = [
+  { title: 'A3 Realistic Pencil Portrait', slug: 'a3-portrait', category: 'Pencil Arts', price: '₹1499', image: '/images/Baby-art-pencil.jpg' },
+  { title: 'Custom Wooden Photo Frame', slug: 'wooden-name-frame', category: 'Photo Frames', price: '₹799', image: '/images/Family-Photo-Frame.jpg' },
+  { title: 'A4 Couple Sketch', slug: 'a4-couple-sketch', category: 'Pencil Arts', price: '₹999', image: '/images/Pencil-Art-for-Love.jpg' },
+  { title: 'Premium Sketch Art', slug: 'premium-sketch', category: 'Pencil Arts', price: '₹1999', image: '/images/Imaginary-Art-Sketch-Art.jpg' }
+];
+---
+
+<BaseLayout title="ThiruArts | Premium Gifts & Arts">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-bg">
+      <div class="hero-gradient"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="hero-text fade-in-up">
+        <span class="badge">Crafting Memories</span>
+        <h1 class="hero-title">Timeless Art for<br/>Your <span class="text-gradient">Special Moments</span></h1>
+        <p class="hero-desc">Elevate your gifting with hyper-realistic pencil sketches, premium custom photo frames, and personalized merchandise. Artistry meets emotion.</p>
+        <div class="hero-actions">
+          <a href="/shop" class="btn btn-dark btn-lg">Explore Shop</a>
+          <a href="https://wa.me/9443804376?text=Hello%20ThiruArts,%20I%20want%20to%20order%20custom%20art." target="_blank" class="btn btn-whatsapp btn-lg">Order on WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-image-wrapper fade-in-up" style="animation-delay: 0.2s">
+        <div class="glass-card">
+          <img src="/images/Pencil-Art-family.jpg" alt="Premium Art" class="hero-img" />
+          <div class="floating-badge top-right">✨ Premium Craft</div>
+          <div class="floating-badge bottom-left">❤️ 10k+ Happy Customers</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Collections -->
+  <section class="section bg-light">
+    <div class="container">
+      <div class="section-header text-center fade-in-up">
+        <h2 class="section-title">Shop by Category</h2>
+        <p class="section-subtitle">Discover our wide range of custom personalized products</p>
+      </div>
+      <div class="grid grid-cols-4 md:grid-cols-2 md:gap-4 gap-8">
+        {featuredCategories.map((cat, index) => (
+          <div style={`animation-delay: ${index * 0.1}s`} class="fade-in-up">
+            <CategoryCard {...cat} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Best Sellers -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header flex justify-between items-center fade-in-up">
+        <div>
+          <h2 class="section-title">Best Sellers</h2>
+          <p class="section-subtitle">Our most loved personalized gifts</p>
+        </div>
+        <a href="/shop" class="view-all">View All Products &rarr;</a>
+      </div>
+      <div class="grid grid-cols-4 md:grid-cols-2 md:gap-4 gap-8 mt-8">
+        {bestSellers.map((item, index) => (
+          <div style={`animation-delay: ${index * 0.1}s`} class="fade-in-up">
+            <ProductCard {...item} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram Feed -->
+  <InstagramFeed />
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container text-center text-white">
+      <h2 class="cta-title">Have a Custom Idea in Mind?</h2>
+      <p class="cta-desc">We love bringing unique ideas to life. Reach out directly and let's discuss your master piece!</p>
+      <a href="https://wa.me/9443804376?text=Hello%20ThiruArts,%20I%20have%20a%20custom%20gift%20inquiry." target="_blank" class="btn btn-whatsapp btn-lg hover-lift">WhatsApp Now</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero Section */
+  .hero-section {
+    position: relative;
+    padding: var(--space-24) 0 var(--space-16);
+    overflow: hidden;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: var(--color-bg);
+    z-index: -1;
+  }
+
+  .hero-gradient {
+    position: absolute;
+    top: -20%; right: -10%;
+    width: 60%; height: 80%;
+    background: radial-gradient(circle, var(--color-primary-light) 0%, transparent 70%);
+    opacity: 0.4;
+    filter: blur(80px);
+  }
+
+  .hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+    align-items: center;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: var(--space-1) var(--space-4);
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--color-primary-dark);
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: var(--space-6);
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: var(--space-6);
+    line-height: 1.1;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-desc {
+    font-size: 1.125rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-8);
+    max-width: 90%;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .btn-lg {
+    padding: var(--space-4) var(--space-8);
+    font-size: 1.125rem;
+  }
+
+  .hero-image-wrapper {
+    position: relative;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+    box-shadow: var(--shadow-premium);
+    position: relative;
+    transform: perspective(1000px) rotateY(-5deg);
+    transition: transform 0.5s ease;
+  }
+
+  .glass-card:hover {
+    transform: perspective(1000px) rotateY(0deg) scale(1.02);
+  }
+
+  .hero-img {
+    border-radius: var(--radius-md);
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+  }
+
+  .floating-badge {
+    position: absolute;
+    background: white;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    font-size: 0.9rem;
+    z-index: 10;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .top-right {
+    top: -20px;
+    right: -20px;
+    color: var(--color-primary-dark);
+  }
+
+  .bottom-left {
+    bottom: 20px;
+    left: -30px;
+    animation-delay: 2s;
+    color: #ef4444;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Section Styles */
+  .section-header {
+    margin-bottom: var(--space-12);
+  }
+
+  .section-title {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .section-subtitle {
+    font-size: 1.1rem;
+    color: var(--color-text-muted);
+  }
+
+  .bg-light {
+    background-color: white;
+  }
+
+  .view-all {
+    color: var(--color-primary-dark);
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+
+  .view-all:hover {
+    text-decoration: underline;
+  }
+
+  .mt-8 {
+    margin-top: var(--space-8);
+  }
+
+  /* CTA Section */
+  .cta-section {
+    padding: var(--space-24) 0;
+    background: linear-gradient(135deg, var(--color-bg-dark) 0%, #1e293b 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+    z-index: 0;
+  }
+
+  .cta-section .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-title {
+    color: white;
+    font-size: 3rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .cta-desc {
+    font-size: 1.25rem;
+    color: var(--color-text-light-muted);
+    max-width: 600px;
+    margin: 0 auto var(--space-8);
+  }
+
+  /* Responsive Settings */
+  @media (max-width: 992px) {
+    .hero-content {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .hero-actions {
+      justify-content: center;
+    }
+    .hero-image-wrapper {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    .hero-title {
+      font-size: 3rem;
+    }
+    .section-header.flex {
+      flex-direction: column;
+      text-align: center;
+      gap: var(--space-4);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .grid-cols-4 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

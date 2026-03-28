@@ -1,0 +1,172 @@
+---
+// InstagramFeed.astro
+// Provides a beautiful, high-performance UI shell for an Instagram feed.
+// To make this fully "live" without manual updates, you can replace the placeholder grid 
+// with a free widget from Elfsight (elfsight.com) or Curator.io by pasting their snippet here.
+
+const posts = [
+  { id: 1, image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&h=600&fit=crop', likes: 245, comments: 12 },
+  { id: 2, image: 'https://images.unsplash.com/photo-1544457070-4cd773b4d71e?w=600&h=600&fit=crop', likes: 189, comments: 5 },
+  { id: 3, image: 'https://images.unsplash.com/photo-1577937927133-68800b65f3a0?w=600&h=600&fit=crop', likes: 312, comments: 28 },
+  { id: 4, image: 'https://images.unsplash.com/photo-1627916538058-f9b5c3ff2eab?w=600&h=600&fit=crop', likes: 156, comments: 8 },
+  { id: 5, image: 'https://images.unsplash.com/photo-1600003014755-ba31aa59c4b6?w=600&h=600&fit=crop', likes: 420, comments: 33 }
+];
+---
+
+<section class="insta-section">
+  <div class="container text-center">
+    <div class="insta-header fade-in-up">
+      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="insta-icon"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+      <h2 class="section-title">Follow Us on Instagram</h2>
+      <a href="https://www.instagram.com/thiru_artsgifts/" target="_blank" rel="noopener noreferrer" class="insta-handle">@thiru_artsgifts</a>
+    </div>
+
+    <!-- 
+      For absolute zero performance impact, this UI uses static fast-loading images.
+      To inject a true live feed (like SnapWidget or Elfsight), replace the .insta-grid div with your widget code. 
+    -->
+    <div class="insta-grid mt-8">
+      {posts.map((post, index) => (
+        <a href="https://www.instagram.com/thiru_artsgifts/" target="_blank" rel="noopener noreferrer" class={`insta-post fade-in-up`} style={`animation-delay: ${index * 0.1}s`}>
+          <img src={post.image} alt="Instagram Post" loading="lazy" class="insta-img" />
+          <div class="insta-overlay glass-dark">
+            <div class="insta-stats">
+              <span class="stat">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                {post.likes}
+              </span>
+              <span class="stat">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                {post.comments}
+              </span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-8 fade-in-up" style="animation-delay: 0.5s">
+      <a href="https://www.instagram.com/thiru_artsgifts/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg hover-lift">
+        View Full Gallery on Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .insta-section {
+    padding: var(--space-24) 0;
+    background-color: var(--color-bg);
+    border-top: 1px solid rgba(0,0,0,0.05);
+  }
+
+  .insta-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .insta-icon {
+    color: var(--color-primary);
+    margin-bottom: var(--space-2);
+  }
+
+  .section-title {
+    font-size: 2.5rem;
+    margin: 0;
+  }
+
+  .insta-handle {
+    font-size: 1.2rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+  
+  .insta-handle:hover {
+    color: var(--color-primary);
+  }
+
+  .insta-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--space-4);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .insta-post {
+    position: relative;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    display: block;
+  }
+
+  .insta-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .insta-post:hover .insta-img {
+    transform: scale(1.1);
+  }
+
+  .insta-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    opacity: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity var(--transition-fast);
+  }
+
+  .insta-post:hover .insta-overlay {
+    opacity: 1;
+  }
+
+  .insta-stats {
+    display: flex;
+    gap: var(--space-6);
+    color: white;
+    font-weight: 600;
+    font-size: 1.2rem;
+  }
+
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .mt-8 {
+    margin-top: var(--space-8);
+  }
+
+  .btn-lg {
+    padding: var(--space-3) var(--space-8);
+    font-size: 1.125rem;
+  }
+
+  @media (max-width: 1024px) {
+    .insta-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .insta-post:nth-child(4), .insta-post:nth-child(5) {
+      display: none; /* Keep it clean on medium screens */
+    }
+  }
+
+  @media (max-width: 600px) {
+    .insta-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-2);
+    }
+    .insta-post:nth-child(4), .insta-post:nth-child(5) {
+      display: block; 
+    }
+  }
+</style>

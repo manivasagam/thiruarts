@@ -1,0 +1,249 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+
+export function getStaticPaths() {
+  const products = [
+    { title: 'A3 Realistic Pencil Portrait', slug: 'a3-portrait', category: 'Pencil Arts', price: '₹1499', image: '/images/Baby-art-pencil.jpg', desc: 'Hand-drawn hyper-realistic pencil sketch on premium A3 paper. Perfect for couples, anniversaries, and framing.' },
+    { title: 'A4 Couple Sketch', slug: 'a4-couple-sketch', category: 'Pencil Arts', price: '₹999', image: '/images/Pencil-Art-for-Love.jpg', desc: 'Beautiful A4 size graphite portrait. Capture your best moments with amazing detailing.' },
+    { title: 'Custom Wooden Photo Frame', slug: 'wooden-name-frame', category: 'Photo Frames', price: '₹799', image: '/images/Family-Photo-Frame.jpg', desc: 'Premium engraved wooden plaque with your customized name and date.' },
+    { title: 'Premium Sketch Art', slug: 'premium-sketch', category: 'Pencil Arts', price: '₹1999', image: '/images/Imaginary-Art-Sketch-Art.jpg', desc: 'Highly imaginative and detailed sketching suited as a centerpiece for your living room.' },
+    { title: 'Pencil Art Family Portrait', slug: 'family-portrait', category: 'Pencil Arts', price: '₹2499', image: '/images/Pencil-Art-family.jpg', desc: 'Beautifully crafted multi-face pencil sketch perfect for preserving family memories.' },
+    { title: 'Office Logo Mug', slug: 'logo-mug', category: 'Mug Prints', price: '₹299', image: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=800&h=1000&fit=crop', desc: 'High-quality ceramic mug printed with your company logo or custom text.' },
+    { title: 'Couple Matching T-Shirts', slug: 'couple-tshirts', category: 'T-Shirt Prints', price: '₹999', image: 'https://images.unsplash.com/photo-1627916538058-f9b5c3ff2eab?w=800&h=1000&fit=crop', desc: 'Set of 2 comfortable 100% cotton t-shirts with customized matching prints.' },
+    { title: 'Custom Anime T-Shirt', slug: 'anime-tshirt', category: 'T-Shirt Prints', price: '₹699', image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&h=1000&fit=crop', desc: 'Print any anime character with high-definition DTG printing.' },
+    { title: 'Pencil Art A4 Standard', slug: 'pencil-art-a4', category: 'Pencil Arts', price: '₹899', image: '/images/Pencil-Art-a4.jpg', desc: 'Standard single face A4 portrait bringing out maximum expression.' },
+    { title: 'Photo Cushion Cover', slug: 'photo-cushion', category: 'Cushion Prints', price: '₹499', image: 'https://images.unsplash.com/photo-1584100936595-c0654b355040?w=800&h=1000&fit=crop', desc: 'Soft and huggable cushion cover printed with edge-to-edge vibrant photos.' }
+  ];
+
+  return products.map(product => {
+    return {
+      params: { slug: product.slug },
+      props: { product },
+    };
+  });
+}
+
+const { product } = Astro.props;
+---
+
+<BaseLayout title={`${product.title} | ThiruArts`}>
+  <section class="section">
+    <div class="container">
+      <!-- Breadcrumbs -->
+      <nav class="breadcrumb fade-in-up">
+        <a href="/">Home</a> &gt; <a href="/shop">Shop</a> &gt; <span class="current">{product.title}</span>
+      </nav>
+
+      <div class="product-grid">
+        <!-- Image Gallery -->
+        <div class="product-gallery fade-in-up" style="animation-delay: 0.1s">
+          <div class="main-image-wrap">
+            <img src={product.image} alt={product.title} class="main-image" />
+          </div>
+        </div>
+
+        <!-- Product Details -->
+        <div class="product-details fade-in-up" style="animation-delay: 0.2s">
+          <span class="badge">{product.category}</span>
+          <h1 class="product-title">{product.title}</h1>
+          <p class="product-price">{product.price}</p>
+          
+          <div class="product-desc">
+            <h3>Product Overview</h3>
+            <p>{product.desc}</p>
+          </div>
+
+          <!-- Features list -->
+          <ul class="features-list">
+            <li>✨ Premium Quality Materials</li>
+            <li>🎨 100% Customized to your design</li>
+            <li>🚚 Fast Delivery Options Available</li>
+            <li>🛡️ Safe & Secure Packaging</li>
+          </ul>
+
+          <div class="actions mt-8">
+            <WhatsAppButton 
+              text="Order Now on WhatsApp" 
+              message={`Hello ThiruArts! I would like to order: *${product.title}* (${product.price}). Can you please guide me with the custom requirements?`}
+              productUrl={`/products/${product.slug}`}
+              className="w-full btn-lg"
+            />
+            <p class="whatsapp-note">Clicking the button will redirect you securely to WhatsApp to share your photos and customize your order.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related placeholder -->
+  <section class="section bg-light">
+    <div class="container text-center fade-in-up">
+      <h2 class="section-title">You Might Also Like</h2>
+      <p class="section-subtitle mb-8">Other customers also bought these items</p>
+      <a href="/shop" class="btn btn-outline btn-lg">Browse Shop</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    margin-bottom: var(--space-8);
+  }
+
+  .breadcrumb a {
+    color: var(--color-primary-dark);
+    font-weight: 500;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .current {
+    color: var(--color-text);
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+    align-items: start;
+  }
+
+  .main-image-wrap {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-premium);
+    background-color: var(--color-surface);
+  }
+
+  .main-image {
+    width: 100%;
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    display: block;
+    transition: transform var(--transition-slow);
+  }
+
+  .main-image-wrap:hover .main-image {
+    transform: scale(1.05);
+  }
+
+  .badge {
+    display: inline-block;
+    padding: var(--space-1) var(--space-4);
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--color-primary-dark);
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: var(--space-4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .product-title {
+    font-size: 3rem;
+    line-height: 1.1;
+    margin-bottom: var(--space-4);
+    color: var(--color-bg-dark);
+  }
+
+  .product-price {
+    font-size: 2rem;
+    color: var(--color-primary-dark);
+    font-weight: 700;
+    margin-bottom: var(--space-6);
+  }
+
+  .product-desc {
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+  }
+
+  .product-desc h3 {
+    font-size: 1.25rem;
+    margin-bottom: var(--space-2);
+  }
+
+  .product-desc p {
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+
+  .features-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .features-list li {
+    font-size: 1.05rem;
+    color: var(--color-text);
+  }
+
+  .actions {
+    background: #f8fafc;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    border: 1px solid #e2e8f0;
+  }
+
+  .mt-8 {
+    margin-top: var(--space-8);
+  }
+  
+  .mb-8 {
+    margin-bottom: var(--space-8);
+  }
+
+  .w-full {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .btn-lg {
+    padding: var(--space-4) var(--space-8);
+    font-size: 1.125rem;
+  }
+
+  .whatsapp-note {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    text-align: center;
+    margin-top: var(--space-4);
+    line-height: 1.4;
+  }
+
+  .bg-light {
+    background-color: white;
+  }
+
+  .section-title {
+    font-size: 2.2rem;
+    margin-bottom: var(--space-2);
+  }
+
+  @media (max-width: 992px) {
+    .product-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+    }
+
+    .main-image-wrap {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .product-title {
+      font-size: 2.5rem;
+    }
+  }
+</style>
